@@ -1,0 +1,46 @@
+.container {
+  --columns: 1fr;
+  --areas:
+    "a"
+    "b"
+    "c"
+    "d";
+
+  display: grid;
+  grid-template-columns: var(--columns);
+  grid-template-areas: var(--areas);
+  width: 90%;
+  max-width: 1200px;
+
+  /* Tablet */
+  @media (640px <= width <= 1024px) {
+    --columns: 1fr 1fr 1fr 1fr;
+    --areas:
+      "a a d d"
+      "b c d d";
+  }
+
+  /* Desktop */
+  @media (width > 1024px) {
+    --columns: repeat(3, 1fr);
+    --areas:
+      "a b c"
+      "d d d";
+  }
+}
+
+.box {
+  border: var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 400;
+  background: var(--bg-box);
+  min-height: 120px;
+  padding: var(--space);
+}
+
+.box-a { grid-area: a }
+.box-b { grid-area: b }
+.box-c { grid-area: c }
+.box-d { grid-area: d }
